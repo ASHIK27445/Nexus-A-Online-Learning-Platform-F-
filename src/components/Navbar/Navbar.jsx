@@ -22,12 +22,14 @@ const FONTS = [
 const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/allCourses", label: "Courses" },
+  { to: "/post-collection", label: "Post Collection" },
 ];
 
 const DASHBOARD_LINKS = [
   { to: "/myCourses", label: "My Courses" },
   { to: "/dashboard/addCourse", label: "Add Course" },
   { to: "/myEnrollCourse", label: "My Enroll Courses" },
+  { to: "/dashboard/post-collection", label: "Post Collection Management" },
 ];
 
 const navLinkClass = ({ isActive }) =>

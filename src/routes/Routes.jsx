@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router"
+import { createBrowserRouter, redirect } from "react-router"
 import HomePage from "../Home/HomePage";
 import App from "../App";
 import Demo from "../Demo"
@@ -19,6 +19,10 @@ import PrivacyPolicy from "../components/Others/PrivacyPolicy";
 import AboutUs from "../components/Others/AboutUs";
 import JWTMasteryCourse from "../components/course/JWTMasteryCourse";
 import MenuPage from "../components/Others/MenuPage";
+import { PostCollectionHome } from "../components/PostCollection/PostCollectionHome";
+import { NewPostCollection, EditPostCollection } from "../components/PostCollection/PostCollectionEditor";
+import { PostCollectionDetails } from "../components/PostCollection/PostCollectionDetails";
+import PostCollectionManagement from "../components/PostCollection/PostCollectionManagement";
 
 export const router = createBrowserRouter([
     {
@@ -38,6 +42,27 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/addCourse', element: <PrivateRouter><AddCourse></AddCourse></PrivateRouter>
+            },
+            {
+                path: '/dashboard/post-collection', element: <PrivateRouter><PostCollectionManagement /></PrivateRouter>
+            },
+            {
+                path: '/dashboard/post-collection/new', element: <PrivateRouter><NewPostCollection /></PrivateRouter>
+            },
+            {
+                path: '/dashboard/post-collection/:id/edit', element: <PrivateRouter><EditPostCollection /></PrivateRouter>
+            },
+            {
+                path: '/post-collection', Component: PostCollectionHome
+            },
+            {
+                path: '/post-collection/new', loader: () => redirect("/dashboard/post-collection/new")
+            },
+            {
+                path: '/post-collection/:id/edit', loader: ({ params }) => redirect(`/dashboard/post-collection/${params.id}/edit`)
+            },
+            {
+                path: '/post-collection/:id', Component: PostCollectionDetails
             },
             {
                 path: '/viewDetails/:id', element: <DetailsCourse></DetailsCourse>
