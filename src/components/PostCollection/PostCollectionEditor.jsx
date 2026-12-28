@@ -168,7 +168,7 @@ function PostEditor({ editing = false }) {
                     <option value="study_abroad">Study Abroad Post</option>
                   </select>
                 </div>
-                <button type="button" className={`${PRIMARY} min-h-10 w-fit`} onClick={handleExtract} disabled={extracting || !form.sourceText.trim()}>
+                <button type="button" className={`${PRIMARY} min-h-11 w-full sm:w-fit`} onClick={handleExtract} disabled={extracting || !form.sourceText.trim()}>
                   {extracting ? <LoaderCircle className="animate-spin" size={15} /> : <Check size={15} />}
                   {extracting ? "Extracting…" : "Extract details"}
                 </button>
@@ -215,12 +215,12 @@ function PostEditor({ editing = false }) {
             </label>
           </div>
           <ErrorNotice>{error}</ErrorNotice>
-          <div className="flex flex-wrap gap-3">
-            <button type="submit" className={PRIMARY} disabled={saving}>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <button type="submit" className={`${PRIMARY} min-h-11 w-full sm:w-auto`} disabled={saving}>
               {saving && <LoaderCircle size={17} className="animate-spin" />}
               {saving ? "Saving…" : editing ? "Save changes" : "Save post"}
             </button>
-            <Link to="/dashboard/post-collection" className={`${SECONDARY} no-underline`}>Cancel</Link>
+            <Link to="/dashboard/post-collection" className={`${SECONDARY} min-h-11 w-full no-underline sm:w-auto`}>Cancel</Link>
           </div>
         </form>
       </main>

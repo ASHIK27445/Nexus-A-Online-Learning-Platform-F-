@@ -23,8 +23,8 @@ const mainLinks = [
 ];
 
 const legalLinks = [
-  { name: "Terms of Service", href: "/termsofservice" },
-  { name: "Privacy Policy", href: "/privacyPolicy" },
+  { name: "Terms of Service", href: "/terms-of-service" },
+  { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Cookie Policy", href: "#" },
   { name: "Licenses", href: "#" },
 ];

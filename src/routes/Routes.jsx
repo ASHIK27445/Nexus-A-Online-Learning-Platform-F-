@@ -23,6 +23,7 @@ import { PostCollectionHome } from "../components/PostCollection/PostCollectionH
 import { NewPostCollection, EditPostCollection } from "../components/PostCollection/PostCollectionEditor";
 import { PostCollectionDetails } from "../components/PostCollection/PostCollectionDetails";
 import PostCollectionManagement from "../components/PostCollection/PostCollectionManagement";
+import ArchiveMSGCollection from "../components/MessengerArchive/ArchiveMSGCollection"
 
 export const router = createBrowserRouter([
     {
@@ -45,6 +46,9 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/post-collection', element: <PrivateRouter><PostCollectionManagement /></PrivateRouter>
+            },
+            {
+                path: '/dashboard/archive-msg-collection', element: <PrivateRouter><ArchiveMSGCollection /></PrivateRouter>
             },
             {
                 path: '/dashboard/post-collection/new', element: <PrivateRouter><NewPostCollection /></PrivateRouter>
@@ -83,7 +87,13 @@ export const router = createBrowserRouter([
                 path: '/termsofservice', Component: TermsOfService
             },
             {
+                path: '/terms-of-service', Component: TermsOfService
+            },
+            {
                 path: '/privacyPolicy', Component: PrivacyPolicy
+            },
+            {
+                path: '/privacy-policy', Component: PrivacyPolicy
             },
             {
                 path: '/aboutUs', Component: AboutUs

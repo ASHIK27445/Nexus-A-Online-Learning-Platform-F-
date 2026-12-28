@@ -28,7 +28,7 @@ function PostCard({ post }) {
     ];
 
   return (
-    <article className="group flex h-full flex-col rounded-xl border border-[#e4e3e9] bg-white p-5 transition-colors hover:border-[#b9a7e8]">
+    <article className="group flex h-full flex-col rounded-xl border border-[#e4e3e9] bg-white p-4 transition-colors hover:border-[#b9a7e8] sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <span className={`inline-flex items-center gap-1.5 ${isJob ? "rounded-full bg-[#c8ff00] px-3 py-1 text-[11px] font-bold text-[#14163b]" : "rounded-md bg-[#f2effa] px-2.5 py-1.5 text-xs font-semibold text-[#5b3b99]"}`}>
           <span className="font-bold">#</span>
@@ -60,7 +60,7 @@ function PostCard({ post }) {
         {post.sourceText}
       </p>
 
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#eeedf1] pt-4">
+      <div className="mt-auto flex flex-col gap-3 border-t border-[#eeedf1] pt-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1 space-y-2">
           {deadline && (
             <p className="m-0 inline-flex max-w-full items-center gap-1.5 text-[11px] text-[#666572]" title={`Deadline: ${deadline}`}>
@@ -71,7 +71,7 @@ function PostCard({ post }) {
         </div>
         <Link
           to={`/post-collection/${post.id}`}
-          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#5b3b99] no-underline"
+          className="inline-flex shrink-0 items-center gap-1 self-end text-xs font-semibold text-[#5b3b99] no-underline sm:self-auto"
         >
           View details <ArrowRight className="transition-transform group-hover:translate-x-1" size={14} />
         </Link>
@@ -130,11 +130,11 @@ export function PostCollectionHome() {
       </header>
 
       <main className={`${LIST_WRAP} py-8 sm:py-10`}>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
-          <div className="flex flex-wrap gap-3">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className={user ? "grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:gap-3" : "flex w-full sm:w-auto"}>
             <button
               type="button"
-              className={`rounded-full px-6 py-3 text-sm font-semibold transition ${activeTab === "public" ? "bg-[#c8ff00] text-[#14163b]" : "bg-[#f1f2f4] text-[#5a5d80] hover:bg-[#e8e9ed]"}`}
+              className={`w-full rounded-full px-3 py-3 text-xs font-semibold transition sm:w-auto sm:px-6 sm:text-sm ${activeTab === "public" ? "bg-[#c8ff00] text-[#14163b]" : "bg-[#f1f2f4] text-[#5a5d80] hover:bg-[#e8e9ed]"}`}
               aria-pressed={activeTab === "public"}
               onClick={() => setTab("public")}
             >
@@ -143,7 +143,7 @@ export function PostCollectionHome() {
             {user && (
               <button
                 type="button"
-                className={`rounded-full px-6 py-3 text-sm font-semibold transition ${activeTab === "private" ? "bg-[#c8ff00] text-[#14163b]" : "bg-[#f1f2f4] text-[#5a5d80] hover:bg-[#e8e9ed]"}`}
+                className={`w-full rounded-full px-3 py-3 text-xs font-semibold transition sm:w-auto sm:px-6 sm:text-sm ${activeTab === "private" ? "bg-[#c8ff00] text-[#14163b]" : "bg-[#f1f2f4] text-[#5a5d80] hover:bg-[#e8e9ed]"}`}
                 aria-pressed={activeTab === "private"}
                 onClick={() => setTab("private")}
               >
@@ -151,10 +151,10 @@ export function PostCollectionHome() {
               </button>
             )}
           </div>
-          <label className="relative block" aria-label="Filter posts by category">
+          <label className="relative block w-full sm:w-auto" aria-label="Filter posts by category">
             <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#8a8ea8]" size={16} />
             <select
-              className="min-h-12 min-w-56 appearance-none rounded-full border border-[#dfe1f5] bg-white py-3 pl-11 pr-10 text-sm text-[#28223b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#6D28D9]"
+              className="min-h-12 w-full min-w-0 appearance-none rounded-full border border-[#dfe1f5] bg-white py-3 pl-11 pr-10 text-sm text-[#28223b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#6D28D9] sm:min-w-56"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
               aria-label="Filter by category"

@@ -62,11 +62,11 @@ export function PostCollectionDetails() {
           <div className="grid shrink-0 grid-cols-2 gap-3 sm:flex">
             <div className="min-w-0 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 sm:min-w-[138px]">
               <p className="m-0 text-[11px] font-medium text-white/75">Created</p>
-              <p className="mt-1 mb-0 text-sm font-semibold text-white">{createdDate}</p>
+              <p className="mt-1 mb-0 break-words text-sm font-semibold text-white">{createdDate}</p>
             </div>
             <div className="min-w-0 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 sm:min-w-[138px]">
               <p className="m-0 text-[11px] font-medium text-white/75">Updated</p>
-              <p className="mt-1 mb-0 text-sm font-semibold text-white">{updatedDate}</p>
+              <p className="mt-1 mb-0 break-words text-sm font-semibold text-white">{updatedDate}</p>
             </div>
           </div>
         </div>
@@ -97,9 +97,9 @@ export function PostCollectionDetails() {
                   <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#8a829d]">{label}</dt>
                   <dd className="m-0 mt-1 whitespace-pre-line break-words text-[13px] leading-5 text-[#28223b]">
                     {Array.isArray(post.fields[key]) && key === "otherLinks"
-                      ? post.fields[key].map((link) => <a key={link} href={link} target="_blank" rel="noreferrer" className="mr-3 block text-[#6D28D9] underline">{link}</a>)
+                      ? post.fields[key].map((link) => <a key={link} href={link} target="_blank" rel="noreferrer" className="mr-3 block break-all text-[#6D28D9] underline">{link}</a>)
                       : Array.isArray(post.fields[key]) ? post.fields[key].join(", ")
-                        : key === "applicationLink" ? <a href={post.fields[key]} target="_blank" rel="noreferrer" className="text-[#6D28D9] underline">{post.fields[key]}</a>
+                        : key === "applicationLink" ? <a href={post.fields[key]} target="_blank" rel="noreferrer" className="break-all text-[#6D28D9] underline">{post.fields[key]}</a>
                           : post.fields[key]}
                   </dd>
                 </div>

@@ -30,6 +30,7 @@ const DASHBOARD_LINKS = [
   { to: "/dashboard/addCourse", label: "Add Course" },
   { to: "/myEnrollCourse", label: "My Enroll Courses" },
   { to: "/dashboard/post-collection", label: "Post Collection Management" },
+  { to: "/dashboard/archive-msg-collection", label: "Archive MSG Collection" },
 ];
 
 const navLinkClass = ({ isActive }) =>

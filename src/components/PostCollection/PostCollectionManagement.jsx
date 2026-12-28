@@ -61,7 +61,7 @@ export default function PostCollectionManagement() {
         title="Manage your posts"
         description="Add, update, review, or remove the opportunities in your collection."
       >
-        <Link to="/dashboard/post-collection/new" className={`${ACCENT} no-underline`}>
+        <Link to="/dashboard/post-collection/new" className={`${ACCENT} min-h-11 w-full no-underline sm:w-auto`}>
           <Plus size={16} /> Add post
         </Link>
       </PageHeading>
@@ -94,16 +94,16 @@ export default function PostCollectionManagement() {
                   <h3 className="m-0 truncate text-sm font-semibold text-[#28223b]">{postTitle(post)}</h3>
                   <p className="mt-1 mb-0 line-clamp-1 text-xs text-[#777187]">{post.sourceText}</p>
                 </div>
-                <div className="flex shrink-0 flex-wrap gap-2">
-                  <Link to={`/post-collection/${post.id}`} className={`${SECONDARY} no-underline`}>
+                <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto">
+                  <Link to={`/post-collection/${post.id}`} className={`${SECONDARY} min-h-11 w-full px-3 text-xs no-underline sm:w-auto sm:px-4 sm:text-sm`}>
                     View
                   </Link>
-                  <Link to={`/dashboard/post-collection/${post.id}/edit`} className={`${SECONDARY} no-underline`}>
+                  <Link to={`/dashboard/post-collection/${post.id}/edit`} className={`${SECONDARY} min-h-11 w-full px-3 text-xs no-underline sm:w-auto sm:px-4 sm:text-sm`}>
                     <Pencil size={14} /> Edit
                   </Link>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-2 rounded-full border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="col-span-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-1 sm:w-auto"
                     onClick={() => handleDelete(post)}
                     disabled={deletingId === post.id}
                     aria-label={`Delete ${postTitle(post)}`}
