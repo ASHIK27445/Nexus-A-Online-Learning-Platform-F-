@@ -49,13 +49,13 @@ export function PostCollectionDetails() {
           <ArrowLeft size={16} /> Back to Post Alert
         </Link>
       </div>
-      <header className={`${WRAP} mt-4`}>
+      <header className={`${WRAP} mt-4 min-w-0`}>
         <div className="flex flex-col gap-6 rounded-[26px] bg-[#6D28D9] px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6">
           <div className="min-w-0">
             <span className="inline-flex rounded-full bg-[#c8ff00] px-3 py-1 text-[11px] font-bold text-[#14163b]">
               {categoryLabel}
             </span>
-            <h1 className="mt-3 mb-0 break-words text-lg font-bold leading-tight tracking-[-.02em] sm:text-[22px]">
+            <h1 className="mt-3 mb-0 text-lg font-bold leading-tight tracking-[-.02em] [overflow-wrap:anywhere] sm:text-[22px]">
               {title}
             </h1>
           </div>
@@ -71,9 +71,9 @@ export function PostCollectionDetails() {
           </div>
         </div>
       </header>
-      <main className={`${WRAP} py-7 sm:py-9`}>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
-          <section className={`${CARD} lg:row-span-2`}>
+      <main className={`${WRAP} min-w-0 py-7 sm:py-9`}>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
+          <section className={`${CARD} min-w-0 lg:row-span-2`}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#eeeaf5] pb-3">
               <div>
                 <p className="m-0 text-[11px] font-semibold uppercase tracking-[.12em] text-[#8a829d]">Source</p>
@@ -81,9 +81,9 @@ export function PostCollectionDetails() {
               </div>
               <a className="text-xs font-semibold text-[#6D28D9] underline underline-offset-2" href={post.sourceUrl} target="_blank" rel="noreferrer">Open source post <ArrowRight className="inline" size={13} /></a>
             </div>
-            <p className="m-0 whitespace-pre-wrap break-words text-sm leading-6 text-[#454052]">{post.sourceText}</p>
+            <p className="m-0 whitespace-pre-wrap text-sm leading-6 text-[#454052] [overflow-wrap:anywhere]">{post.sourceText}</p>
           </section>
-          <section className={CARD}>
+          <section className={`${CARD} min-w-0`}>
             <div className="mb-4 border-b border-[#eeeaf5] pb-3">
               <p className="m-0 text-[11px] font-semibold uppercase tracking-[.12em] text-[#8a829d]">Key details</p>
               <h2 className="mt-1 mb-0 text-base font-bold text-[#28223b]">Structured information</h2>
@@ -95,7 +95,7 @@ export function PostCollectionDetails() {
               }).map(([key, label]) => (
                 <div key={key} className="min-w-0 border-b border-[#eeeaf5] pb-3">
                   <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#8a829d]">{label}</dt>
-                  <dd className="m-0 mt-1 whitespace-pre-line break-words text-[13px] leading-5 text-[#28223b]">
+                  <dd className="m-0 mt-1 whitespace-pre-line text-[13px] leading-5 text-[#28223b] [overflow-wrap:anywhere]">
                     {Array.isArray(post.fields[key]) && key === "otherLinks"
                       ? post.fields[key].map((link) => <a key={link} href={link} target="_blank" rel="noreferrer" className="mr-3 block text-[#6D28D9] underline">{link}</a>)
                       : Array.isArray(post.fields[key]) ? post.fields[key].join(", ")

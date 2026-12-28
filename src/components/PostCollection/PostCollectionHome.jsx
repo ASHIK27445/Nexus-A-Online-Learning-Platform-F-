@@ -28,7 +28,7 @@ function PostCard({ post }) {
     ];
 
   return (
-    <article className="group flex h-full flex-col rounded-xl border border-[#e4e3e9] bg-white p-5 transition-colors hover:border-[#b9a7e8]">
+    <article className="group flex h-full min-w-0 flex-col rounded-xl border border-[#e4e3e9] bg-white p-4 transition-colors hover:border-[#b9a7e8] sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <span className={`inline-flex items-center gap-1.5 ${isJob ? "rounded-full bg-[#c8ff00] px-3 py-1 text-[11px] font-bold text-[#14163b]" : "rounded-md bg-[#f2effa] px-2.5 py-1.5 text-xs font-semibold text-[#5b3b99]"}`}>
           <span className="font-bold">#</span>
@@ -41,7 +41,7 @@ function PostCard({ post }) {
         )}
       </div>
 
-      <h2 className="mt-4 mb-0 line-clamp-2 min-h-12 text-[17px] font-semibold leading-6 tracking-[-.01em] text-[#20202a]">
+      <h2 className="mt-4 mb-0 line-clamp-2 min-h-12 break-words text-[17px] font-semibold leading-6 tracking-[-.01em] text-[#20202a]">
         {title}
       </h2>
 
@@ -56,7 +56,7 @@ function PostCard({ post }) {
         </dl>
       )}
 
-      <p className="mt-4 mb-0 line-clamp-3 min-h-[54px] text-xs leading-[1.65] text-[#666572]">
+      <p className="mt-4 mb-0 line-clamp-3 min-h-[54px] break-words text-xs leading-[1.65] text-[#666572]">
         {post.sourceText}
       </p>
 
@@ -110,14 +110,14 @@ export function PostCollectionHome() {
   return (
     <>
       <header className={`${HERO_GRID} text-center text-white`}>
-        <div className={`${WRAP} flex flex-col items-center py-16 sm:py-20`}>
+        <div className={`${WRAP} flex flex-col items-center py-12 sm:py-20`}>
           <p className="m-0 text-xs font-bold uppercase tracking-[.22em] text-[#c8ff00] sm:text-sm">
             Save opportunities in one place
           </p>
           <h1 className="mt-4 mb-0 text-[clamp(38px,5.2vw,68px)] font-bold leading-[1.05] tracking-[-.035em]">
             Post Alert
           </h1>
-          <p className="mt-5 mb-0 text-sm leading-6 text-white/90 sm:text-lg">
+          <p className="mt-5 mb-0 max-w-[36rem] text-sm leading-6 text-white/90 sm:text-lg">
             Browse job and study abroad posts shared by the community.
           </p>
           <Link
@@ -130,11 +130,11 @@ export function PostCollectionHome() {
       </header>
 
       <main className={`${LIST_WRAP} py-8 sm:py-10`}>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
-          <div className="flex flex-wrap gap-3">
+        <div className="mb-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+          <div className={`grid gap-2 ${user ? "grid-cols-2" : "grid-cols-1"} sm:flex sm:flex-wrap sm:gap-3`}>
             <button
               type="button"
-              className={`rounded-full px-6 py-3 text-sm font-semibold transition ${activeTab === "public" ? "bg-[#c8ff00] text-[#14163b]" : "bg-[#f1f2f4] text-[#5a5d80] hover:bg-[#e8e9ed]"}`}
+              className={`rounded-full px-3 py-3 text-xs font-semibold transition sm:px-6 sm:text-sm ${activeTab === "public" ? "bg-[#c8ff00] text-[#14163b]" : "bg-[#f1f2f4] text-[#5a5d80] hover:bg-[#e8e9ed]"}`}
               aria-pressed={activeTab === "public"}
               onClick={() => setTab("public")}
             >
@@ -143,7 +143,7 @@ export function PostCollectionHome() {
             {user && (
               <button
                 type="button"
-                className={`rounded-full px-6 py-3 text-sm font-semibold transition ${activeTab === "private" ? "bg-[#c8ff00] text-[#14163b]" : "bg-[#f1f2f4] text-[#5a5d80] hover:bg-[#e8e9ed]"}`}
+                className={`rounded-full px-3 py-3 text-xs font-semibold transition sm:px-6 sm:text-sm ${activeTab === "private" ? "bg-[#c8ff00] text-[#14163b]" : "bg-[#f1f2f4] text-[#5a5d80] hover:bg-[#e8e9ed]"}`}
                 aria-pressed={activeTab === "private"}
                 onClick={() => setTab("private")}
               >
@@ -151,10 +151,10 @@ export function PostCollectionHome() {
               </button>
             )}
           </div>
-          <label className="relative block" aria-label="Filter posts by category">
+          <label className="relative block w-full sm:w-auto" aria-label="Filter posts by category">
             <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#8a8ea8]" size={16} />
             <select
-              className="min-h-12 min-w-56 appearance-none rounded-full border border-[#dfe1f5] bg-white py-3 pl-11 pr-10 text-sm text-[#28223b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#6D28D9]"
+              className="min-h-12 w-full appearance-none rounded-full border border-[#dfe1f5] bg-white py-3 pl-11 pr-10 text-sm text-[#28223b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#6D28D9] sm:min-w-56"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
               aria-label="Filter by category"
